@@ -1,0 +1,57 @@
+# ✦ CrimsonAuth Config (Paper 1.21.11 | Ultra-Lightweight) ✦
+# Note: /l is intentionally NOT aliased so your existing /l -> /lobby works!
+
+settings:
+  # Time in seconds before an unauthenticated player is kicked
+  auth-timeout-seconds: 60
+
+  # Maximum wrong password attempts before kicking the player
+  max-login-attempts: 5
+
+  # Password length constraints
+  min-password-length: 6
+  max-password-length: 32
+
+  # IP session cache: auto-login if same player & same IP rejoin within X minutes (0 to disable)
+  session-timeout-minutes: 30
+
+  # Apply Blindness effect until logged in
+  apply-blindness: true
+
+  # Teleport player to lobby world on join before login (set empty "" to disable)
+  lobby-world: "lobby"
+
+  # Prevent duplicate online accounts with same name (case-insensitive)
+  prevent-duplicate-login: true
+
+  # Reminder interval in seconds for actionbar/chat prompt
+  reminder-interval-seconds: 5
+
+  # Minimum password hashing iterations (PBKDF2WithHmacSHA256)
+  pbkdf2-iterations: 120000
+
+messages:
+  prefix: "&#FF1E42&l✦ ᴄʀɪᴍꜱᴏɴ ʀɪꜰᴛ &8» &r"
+  register-prompt: "&7New here? Secure your account with &#FF6B35/register <password> <confirm>"
+  login-prompt: "&7Welcome back! Please sign in with &#FFB800/login <password>"
+  register-success: "&#38D399Account registered & logged in! Welcome to Crimson Rift."
+  login-success: "&#38D399Login successful! Enjoy playing on Crimson Rift."
+  session-resumed: "&#38D399Session resumed automatically from your trusted IP!"
+  already-registered: "&#FF1E42This account is already registered. Use &#FFB800/login <password>&7."
+  not-registered: "&#FF1E42You are not registered yet! Use &#FF6B35/register <password> <confirm>&7."
+  already-logged-in: "&#38D399You are already logged in!"
+  password-mismatch: "&#FF1E42Passwords do not match. Try again."
+  password-length: "&#FF1E42Password must be between &#FFB800{min} &#FF1E42and &#FFB800{max} &#FF1E42characters."
+  wrong-password: "&#FF1E42Incorrect password! Attempts left: &#FFB800{left}"
+  change-success: "&#38D399Your password has been updated securely."
+  change-wrong-old: "&#FF1E42Your current password is incorrect."
+  cmd-blocked: "&#FF1E42Please log in first before using commands."
+  chat-blocked: "&#FF1E42Please log in first before chatting."
+  kick-timeout: "&#FF1E42&l✦ ᴄʀɪᴍꜱᴏɴ ʀɪꜰᴛ ✦\n\n&7You took too long to authenticate.\n&7Please rejoin and run &#FFB800/login &7or &#FF6B35/register&7."
+  kick-attempts: "&#FF1E42&l✦ ᴄʀɪᴍꜱᴏɴ ʀɪꜰᴛ ✦\n\n&7Too many failed login attempts.\n&7Please try again shortly."
+  title-main: "&#FF1E42&l✦ ᴄʀɪᴍꜱᴏɴ ᴀᴜᴛʜ ✦"
+  title-register: "&#FF6B35/register <pass> <confirm>"
+  title-login: "&#FFB800/login <pass>"
+  actionbar-register: "&#FF6B35Use /register <password> <confirm> &8| &7{time}s left"
+  actionbar-login: "&#FFB800Use /login <password> &8| &7{time}s left"
+  no-permission: "&#FF1E42You do not have permission to do that."

@@ -1,0 +1,29 @@
+name: CrimsonAuth
+version: '1.0.0'
+main: cloud.enderman.crimsonrift.auth.CrimsonAuth
+api-version: '1.21'
+author: Crimson Rift
+description: Lightweight custom login & registration plugin for Crimson Rift.
+
+commands:
+  register:
+    description: Register your Crimson Rift account password.
+    usage: /register <password> <confirmPassword>
+    aliases: [reg]
+  login:
+    description: Log into your Crimson Rift account.
+    usage: /login <password>
+    aliases: [log]
+  changepassword:
+    description: Change your Crimson Rift account password.
+    usage: /changepassword <oldPassword> <newPassword>
+    aliases: [cpw]
+  authadmin:
+    description: Admin commands for CrimsonAuth.
+    usage: /authadmin <unregister|reload|status> [player]
+    permission: crimsonauth.admin
+
+permissions:
+  crimsonauth.admin:
+    description: Full admin access to CrimsonAuth commands.
+    default: op

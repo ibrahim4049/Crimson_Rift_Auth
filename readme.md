@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/crimson-auth-banner.jpg" alt="CrimsonAuth Banner" width="100%" />
+<img src="https://user79973.na.imgto.link/public/20261220/9d434716f555ccd8d71acbeb-banner.avif" alt="CrimsonAuth Banner" width="100%" />
 
 # ✦ ᴄʀɪᴍꜱᴏɴ ᴀᴜᴛʜ ✦
 

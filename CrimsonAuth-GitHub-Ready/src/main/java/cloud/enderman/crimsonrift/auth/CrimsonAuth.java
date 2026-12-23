@@ -1,10 +1,14 @@
 package cloud.enderman.crimsonrift.auth;
 
 import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -33,7 +37,7 @@ public final class CrimsonAuth extends JavaPlugin {
             }
         }
 
-        getLogger().info("CrimsonAuth enabled (Paper 1.21.11 | Ultra-Lightweight PBKDF2 Auth)");
+        getLogger().info("CrimsonAuth v1.1.0 enabled (Paper 1.21.11 | PBKDF2 Auth + WorldSpawn Fix)");
     }
 
     @Override
@@ -65,6 +69,33 @@ public final class CrimsonAuth extends JavaPlugin {
         authenticated.remove(uuid);
     }
 
+    /**
+     * Resolves the configured lobby world spawn, falling back to the primary
+     * server world's spawn location (/setworldspawn).
+     */
+    public Location getWorldSpawnLocation() {
+        String lobbyName = getConfig().getString("settings.lobby-world", "lobby");
+        if (lobbyName != null && !lobbyName.trim().isEmpty()) {
+            World lobby = Bukkit.getWorld(lobbyName.trim());
+            if (lobby != null) {
+                return lobby.getSpawnLocation();
+            }
+        }
+        List<World> worlds = Bukkit.getWorlds();
+        if (!worlds.isEmpty()) {
+            return worlds.get(0).getSpawnLocation();
+        }
+        return null;
+    }
+
+    public void teleportToWorldSpawn(Player player) {
+        if (player == null || !player.isOnline()) return;
+        Location spawn = getWorldSpawnLocation();
+        if (spawn != null && spawn.getWorld() != null) {
+            player.teleport(spawn);
+        }
+    }
+
     public void completeAuthentication(Player player) {
         UUID uuid = player.getUniqueId();
         markAuthenticated(uuid);
@@ -72,6 +103,10 @@ public final class CrimsonAuth extends JavaPlugin {
         player.removePotionEffect(PotionEffectType.BLINDNESS);
         player.clearTitle();
         player.sendActionBar(Component.empty());
+
+        if (getConfig().getBoolean("settings.teleport-to-worldspawn-after-login", true)) {
+            teleportToWorldSpawn(player);
+        }
     }
 
     public int incrementAttempts(UUID uuid) {

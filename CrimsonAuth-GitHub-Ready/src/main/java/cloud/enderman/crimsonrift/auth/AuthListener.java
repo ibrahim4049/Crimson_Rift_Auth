@@ -4,7 +4,6 @@ import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -76,12 +75,13 @@ public class AuthListener implements Listener {
         UUID uuid = player.getUniqueId();
         String ip = getIp(player);
 
-        // Optional lobby teleport on join
-        String lobbyName = plugin.getConfig().getString("settings.lobby-world", "lobby");
-        if (lobbyName != null && !lobbyName.isEmpty()) {
-            World lobby = Bukkit.getWorld(lobbyName);
-            if (lobby != null) {
-                player.teleport(lobby.getSpawnLocation());
+        // Teleport to worldspawn on join (delayed so Paper/Multiverse does not override it)
+        if (plugin.getConfig().getBoolean("settings.teleport-to-worldspawn-on-join", true)) {
+            long delay = Math.max(0L, plugin.getConfig().getLong("settings.spawn-delay-ticks", 2L));
+            if (delay <= 0L) {
+                plugin.teleportToWorldSpawn(player);
+            } else {
+                Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.teleportToWorldSpawn(player), delay);
             }
         }
 

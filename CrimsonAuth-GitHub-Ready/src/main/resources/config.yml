@@ -18,8 +18,17 @@ settings:
   # Apply Blindness effect until logged in
   apply-blindness: true
 
-  # Teleport player to lobby world on join before login (set empty "" to disable)
+  # World whose spawn (/setworldspawn) is used (falls back to primary world if empty or missing)
   lobby-world: "lobby"
+
+  # Teleport player to worldspawn on join (before login)
+  teleport-to-worldspawn-on-join: true
+
+  # Teleport player to worldspawn immediately after /login or /register
+  teleport-to-worldspawn-after-login: true
+
+  # Delay in ticks before teleporting on join (prevents Paper/Multiverse overriding spawn)
+  spawn-delay-ticks: 2
 
   # Prevent duplicate online accounts with same name (case-insensitive)
   prevent-duplicate-login: true
